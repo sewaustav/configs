@@ -199,6 +199,7 @@ window-rule {
 
 window-rule {
     match app-id="chromium"
+    match app-id="brave-browser"
     open-on-workspace "3"
     open-maximized-to-edges true
     open-focused true
@@ -263,7 +264,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="com.danklinux.dms" title="Settings"
+    match app-id="dev.duxlabs.shell" title="Settings"
 
     open-floating true
 }
