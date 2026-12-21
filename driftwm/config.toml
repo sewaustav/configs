@@ -1,0 +1,106 @@
+# driftwm config (initial setup)
+# Docs: https://github.com/malbiruk/driftwm/blob/main/docs/config.md
+# Validate: driftwm --check-config
+
+mod_key = "super"
+focus_follows_mouse = true
+window_placement = "auto"
+
+autostart = [
+  "noctalia",          # uncomment if you use Noctalia shell
+  # "waybar",            # uncomment if you use waybar
+]
+
+[env]
+TERMINAL = "kitty"
+
+[session]
+restore_windows = true
+restore_camera = true
+restore_bookmarks = true
+
+[navigation]
+drift = 0.5
+camera_speed = 0.3
+
+[zoom]
+step = 1.1
+interact_min = 0.5
+
+[snap]
+enabled = true
+gap = 12.0
+outer_gap = 12.0
+
+[decorations]
+default_mode = "client"
+corner_radius = 10
+shadow = true
+border_width = 2
+border_color = "#444444"
+border_color_focused = "#7aa2f7"
+opacity = 1.0
+opacity_focused = 1.0
+
+[effects]
+blur_radius = 5
+blur_strength = 1.5
+animate_blur_fps = 20
+animation_speed = 0.5
+
+# Static canvas background (scrolls/zooms with the infinite canvas).
+# Options: /usr/share/driftwm/wallpapers/static/{dark_sea,blue_drift,compass_grid,pink_cloud}.glsl
+[background]
+type = "shader"
+path = "/usr/share/driftwm/wallpapers/static/dark_sea.glsl"
+cache_shader = true
+
+[keybindings]
+# Terminal (explicit, as requested)
+"mod+return" = "exec kitty"
+
+# Quick app launchers (keep defaults-friendly)
+"mod+d" = "exec-launcher"
+"mod+q" = "close-window"
+"mod+shift+q" = "suspend-window"
+
+# Handy extras
+"mod+shift+r" = "reload-config"
+"mod+shift+e" = "quit"
+"mod+e" = "exec dolphin"
+"mod+b" = "exec firefox"
+
+# Fullscreen / focus view:
+# mod+f        = real fullscreen (no bar)
+# mod+shift+f  = zoom back to focused window (centers it + resets zoom, keeps bar)
+"mod+shift+f" = "toggle-fullscreen"
+"mod+f" = "center-window"
+
+# Screenshots (requires grim/slurp/wl-copy)
+"Print" = "spawn grim - | wl-copy"
+"shift+Print" = "spawn grim -g \"$(slurp -d)\" - | wl-copy"
+"ctrl+Print" = "spawn driftwm msg screenshot window -o - | wl-copy"
+
+# Slightly tighter navigation tweaks
+"mod+g" = "fill-window"
+
+# Window resize (Super+Ctrl+Alt + arrows = grow, add Shift = shrink)
+"mod+ctrl+alt+right" = "grow-window right"
+"mod+ctrl+alt+left" = "grow-window left"
+"mod+ctrl+alt+up" = "grow-window up"
+"mod+ctrl+alt+down" = "grow-window down"
+"mod+ctrl+alt+shift+right" = "shrink-window right"
+"mod+ctrl+alt+shift+left" = "shrink-window left"
+"mod+ctrl+alt+shift+up" = "shrink-window up"
+"mod+ctrl+alt+shift+down" = "shrink-window down"
+
+# Window rules: give Kitty a subtle frosted look (looks great on shader backgrounds)
+[[window_rules]]
+app_id = "kitty"
+opacity = 0.92
+blur = true
+
+# Float common dialogs/popups naturally (examples)
+[[window_rules]]
+title = "*Picture-in-Picture*"
+pinned_to_screen = true
